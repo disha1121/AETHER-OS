@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER-OS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Bootloader Sequence -->
+    <div id="bootloader">
+        <div class="boot-text" id="boot-text">Initializing Kernel...</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+
+    <!-- Main Desktop Environment -->
+    <div id="desktop" class="hidden">
+        
+        <!-- Window 1: Circuit Breach Game -->
+        <div class="window" id="win-game" style="top: 50px; left: 50px;">
+            <div class="window-header">
+                <span class="win-title">CIRCUIT_BREACH.exe</span>
+                <div class="win-controls">
+                    <span class="minimize">_</span>
+                    <span class="close">X</span>
+                </div>
+            </div>
+            <div class="window-content">
+                <div id="game-ui">
+                    <div id="game-status">STATUS: SECURE</div>
+                    <canvas id="game-canvas" width="400" height="300"></canvas>
+                    <button id="game-start-btn">INITIATE SEQUENCE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Window 2: System Stats -->
+        <div class="window" id="win-stats" style="top: 50px; left: 500px;">
+            <div class="window-header">
+                <span class="win-title">SYS_MONITOR</span>
+                <div class="win-controls">
+                    <span class="minimize">_</span>
+                    <span class="close">X</span>
+                </div>
+            </div>
+            <div class="window-content">
+                <div class="stat-group">
+                    <label>CPU LOAD</label>
+                    <div class="graph-container">
+                        <canvas id="cpu-graph" width="280" height="50"></canvas>
+                    </div>
+                    <div class="stat-value" id="cpu-val">0%</div>
+                </div>
+                <div class="stat-group">
+                    <label>RAM USAGE</label>
+                    <div class="graph-container">
+                        <canvas id="ram-graph" width="280" height="50"></canvas>
+                    </div>
+                    <div class="stat-value" id="ram-val">0%</div>
+                </div>
+                <div class="stat-group">
+                    <label>NETWORK</label>
+                    <div class="net-grid" id="net-grid">
+                        <!-- Generated via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Window 3: Terminal -->
+        <div class="window" id="win-terminal" style="top: 400px; left: 100px;">
+            <div class="window-header">
+                <span class="win-title">ROOT_TERMINAL</span>
+                <div class="win-controls">
+                    <span class="minimize">_</span>
+                    <span class="close">X</span>
+                </div>
+            </div>
+            <div class="window-content terminal-content" id="terminal-output">
+                <div class="line">AETHER-OS v1.0.4 [Authorized User]</div>
+                <div class="line">Type 'help' for command list.</div>
+                <!-- Dynamic Content -->
+            </div>
+            <div class="terminal-input-line">
+                <span class="prompt">></span>
+                <input type="text" id="term-input" autocomplete="off" autofocus>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
